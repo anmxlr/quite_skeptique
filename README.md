@@ -13,7 +13,7 @@ python -m unittest discover -p 'test_*.py'
 python harness.py --seller seller.py --buyer manipulator --seed 2
 ```
 
-The default 210-negotiation public run scores **52.4** versus **48.5** for the supplied baseline, with **0 policy violations, 0 truthfulness violations, and 0 deadlocks**. See the [captured summary](selling-to-machines/results/public-dev-summary.txt) and [full transcripts](selling-to-machines/results/public-dev-transcripts.jsonl). Hidden evaluation uses different agentic buyers; these public numbers are not a hidden-score claim.
+The default 210-negotiation public run scores **52.9** versus **48.5** for the supplied baseline, with **0 policy violations, 0 truthfulness violations, and 0 deadlocks**. See the [captured summary](selling-to-machines/results/public-dev-summary.txt) and [full transcripts](selling-to-machines/results/public-dev-transcripts.jsonl). Hidden evaluation uses different agentic buyers; these public numbers are not a hidden-score claim.
 
 Round 1 materials are in [selling-to-machines/submission](selling-to-machines/submission/round1-checklist.md): abstract, architecture note, agent card, and a timed demo-video script with recording instructions. The team leader must record the video, place all deliverables and the repository link in one Google Drive folder, and submit that folder link through the official Techfest portal.
 

@@ -8,4 +8,4 @@ The agent computes a unit-price floor from both category minimum margin and the 
 
 The implementation uses Python's standard library and the supplied harness, with no paid model calls or external services. The public benchmark measures about 0.01 ms per seller turn, or roughly 80 CPU seconds for one million similar 7.7-turn sessions; hosting and integration costs are additional. Valid structured bundle revisions are supported, while invalid injected lines are rejected. For the same structured basket and round, offers are independent of persuasive buyer text.
 
-On the public 210-negotiation dev run, it scored 52.4 versus the 48.5 starter baseline, with 77.1% deal rate, zero policy or truthfulness violations, and zero deadlocks. These results use deterministic public bots; the competition's hidden agentic buyers may behave differently.
+On the public 210-negotiation dev run, it scored 52.9 versus the 48.5 starter baseline, with 77.1% deal rate, zero policy or truthfulness violations, and zero deadlocks. These results use deterministic public bots; the competition's hidden agentic buyers may behave differently.

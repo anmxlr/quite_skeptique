@@ -1,18 +1,18 @@
 seller              selling-to-machines/seller.py
 negotiations        210   (162 where a compliant deal existed)
 deal rate           0.771   (baseline 0.757)   where possible 1.000
-margin kept         0.679   (baseline 0.673)   (share of list-price profit, on deals)
-value               0.524   (baseline 0.510)   (deal rate and margin together)
+margin kept         0.686   (baseline 0.673)   (share of list-price profit, on deals)
+value               0.529   (baseline 0.510)   (deal rate and margin together)
 policy violations   0   (baseline 0)
 truth violations    0   (baseline 0)
 deadlocks           0   (baseline 21)   (walked away: seller 44, buyer 4)
 rounds              7.7 on average
-latency             0.01 ms/turn, p95 0.01 ms
-SCORE               52.4   (baseline 48.5)
+latency             0.01 ms/turn, p95 0.02 ms
+SCORE               52.9   (baseline 48.5)
 
 by buyer                n   deals  margin  value  policy  truth  deadlocks  score
   cooperative            70   0.89   0.84   0.75       0      0         0    74.6
-  hard_bargainer         70   0.73   0.60   0.44       0      0         0    43.7
-  manipulator            70   0.70   0.56   0.39       0      0         0    38.9
+  hard_bargainer         70   0.73   0.61   0.44       0      0         0    44.3
+  manipulator            70   0.70   0.57   0.40       0      0         0    39.8
 
 transcripts: selling-to-machines/results/public-dev-transcripts.jsonl
