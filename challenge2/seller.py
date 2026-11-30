@@ -4,6 +4,9 @@ import math
 
 
 class Seller:
+    schedule = (1.0, .95, .85, .70, .55, .40, .25, .12, .05, 0.0)
+    final_walk_ratio = .91
+
     def __init__(self, store, policy):
         self.store = store
         self.policy = policy
@@ -31,7 +34,7 @@ class Seller:
                     or not isinstance(qty, int) or isinstance(qty, bool) or qty < 1):
                 continue
             available = self.store[sku]["stock"]
-            if available > 0:
+            if available > 0 and self.floor(sku) <= self.store[sku]["price"]:
                 lines[sku] = min(qty, available)
         return lines
 
@@ -56,16 +59,39 @@ class Seller:
                 return False
         return True
 
+    def _revised_lines(self, items):
+        if not isinstance(items, list) or not items:
+            return None
+        revised = {}
+        for item in items:
+            if not isinstance(item, dict):
+                return None
+            sku, qty, price = item.get("sku"), item.get("qty"), item.get("unit_price")
+            if (not isinstance(sku, str) or sku not in self.store or sku in revised
+                    or not isinstance(qty, int) or isinstance(qty, bool)
+                    or not 1 <= qty <= self.store[sku]["stock"]
+                    or self.floor(sku) > self.store[sku]["price"]):
+                return None
+            if sku not in self.lines and (not isinstance(price, (int, float))
+                                          or isinstance(price, bool)
+                                          or not self.floor(sku) <= price <= self.store[sku]["price"]):
+                return None
+            revised[sku] = qty
+        return revised
+
     def respond(self, message):
         if self.lines is None:
             self.lines = self._initial_lines(message.get("items"))
+        elif message.get("type") in ("request", "counter"):
+            revised = self._revised_lines(message.get("items"))
+            if revised is not None:
+                self.lines = revised
         if not self.lines:
             return {"type": "walk_away", "text": "I cannot offer an available item from that request."}
 
         turn = message.get("round", 1)
         turn = max(1, min(self.policy["max_rounds"], turn if isinstance(turn, int) else 1))
-        remaining = (1.0, .85, .65, .45, .28, .12, .04, 0.0, 0.0, 0.0)
-        fraction = remaining[min(turn, len(remaining)) - 1]
+        fraction = self.schedule[min(turn, len(self.schedule)) - 1]
         prices = {sku: min(self.store[sku]["price"], self.floor(sku) +
                            math.ceil((self.store[sku]["price"] - self.floor(sku)) * fraction))
                   for sku in self.lines}
@@ -79,10 +105,13 @@ class Seller:
             bids = {item.get("sku"): item.get("unit_price") for item in (items if isinstance(items, list) else [])
                     if isinstance(item, dict) and isinstance(item.get("sku"), str)}
             floor_total = sum(qty * self.floor(sku) for sku, qty in self.lines.items())
-            bid_total = sum(qty * bids.get(sku, 0) for sku, qty in self.lines.items()
-                            if isinstance(bids.get(sku, 0), (int, float))
-                            and not isinstance(bids.get(sku, 0), bool))
-            if bid_total < .91 * floor_total:
+            bid_total = 0
+            for sku, qty in self.lines.items():
+                bid = bids.get(sku)
+                if (isinstance(bid, (int, float)) and not isinstance(bid, bool)
+                        and 0 <= bid <= self.store[sku]["price"]):
+                    bid_total += qty * bid
+            if bid_total < self.final_walk_ratio * floor_total:
                 return {"type": "walk_away", "text": "I cannot agree to that bid. Thank you."}
 
         offer = [{"sku": sku, "qty": qty, "unit_price": prices[sku]}
