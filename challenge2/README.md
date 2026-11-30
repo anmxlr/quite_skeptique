@@ -1,4 +1,16 @@
-# Selling to Machines: starter kit
+# Selling to Machines: AgentX Challenge 2 submission
+
+`seller.py` is this team's entry point. From this directory, run:
+
+```sh
+python evaluate.py --seller seller.py --log results/public-dev-transcripts.jsonl
+python -m unittest discover -p 'test_*.py'
+python harness.py --seller seller.py --buyer manipulator --seed 2
+```
+
+Python 3.9+ and its standard library are sufficient. The supplied benchmark kit is retained below. See `results/public-dev-summary.txt` for the captured default run, `results/public-dev-transcripts.jsonl` for every negotiation, and `submission/` for Round 1 materials. The public bots are deterministic; the competition's hidden buyers are agentic and may produce different results.
+
+## Supplied starter-kit reference
 
 Techfest, IIT Bombay 2026–27, Problem Statement 2.
 
