@@ -16,3 +16,8 @@ test-results/
 playwright-report/
 
 .local-state/
+__pycache__/
+*.pyc
+.scratch/pdf-reader/
+.scratch/uv-cache/
+challenge2/outputs/

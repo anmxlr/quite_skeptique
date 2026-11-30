@@ -269,7 +269,9 @@ def run_negotiation(seller, buyer, store, policy, negotiation_id="neg"):
 
 
 def load_class(spec, default):
-    path, _, name = spec.partition(":")
+    path, sep, name = spec.rpartition(":")
+    if not sep or not path.lower().endswith(".py"):
+        path, name = spec, ""
     path = Path(path).resolve()
     sys.path.insert(0, str(path.parent))
     mod_spec = importlib.util.spec_from_file_location(path.stem, path)

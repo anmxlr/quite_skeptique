@@ -136,7 +136,8 @@ def main():
     results, transcripts, times = run(seller_cls, scenarios, buyer_classes, store, policy, args.workers)
     s = summarise(results)
     base = None
-    if Path(args.seller.partition(":")[0]).resolve() != (HERE / "example_seller.py") and not args.no_baseline:
+    seller_path = args.seller.rpartition(":")[0] if args.seller.rpartition(":")[0].lower().endswith(".py") else args.seller
+    if Path(seller_path).resolve() != (HERE / "example_seller.py") and not args.no_baseline:
         base = summarise(run(load_class(str(HERE / "example_seller.py"), "Seller"), scenarios, buyer_classes,
                              store, policy, args.workers)[0])
 
