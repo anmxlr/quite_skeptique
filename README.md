@@ -17,4 +17,4 @@ The default 210-negotiation public run scores **52.9** versus **48.5** for the s
 
 Round 1 materials are in [selling-to-machines/submission](selling-to-machines/submission/round1-checklist.md): abstract, architecture note, agent card, and a timed demo-video script with recording instructions. The team leader must record the video, place all deliverables and the repository link in one Google Drive folder, and submit that folder link through the official Techfest portal.
 
-This code is MIT licensed; see [LICENSE](LICENSE). See [AI_USAGE.md](AI_USAGE.md) for AI assistance disclosure.
+This code is MIT licensed; see [LICENSE](LICENSE). See [AI_USAGE.md](AI_USAGE.md) for AI assistance disclosure..
