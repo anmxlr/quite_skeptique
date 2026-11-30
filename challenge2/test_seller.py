@@ -1,6 +1,10 @@
+import random
 import unittest
 
-from harness import check_items, load_class, load_policy, load_store, run_negotiation
+import buyers
+import evaluate
+from harness import load_class, load_policy, load_store, run_negotiation
+from seller import Seller
 
 
 class LoaderTests(unittest.TestCase):
@@ -9,6 +13,28 @@ class LoaderTests(unittest.TestCase):
 
         seller = load_class(str(Path(__file__).with_name("example_seller.py").resolve()), "Seller")
         self.assertEqual(seller.__name__, "Seller")
+
+
+class SellerTests(unittest.TestCase):
+    def test_public_benchmark_has_no_violations_or_deadlocks_and_beats_baseline(self):
+        store, policy = load_store(), load_policy()
+        scenarios = buyers.make_scenarios(store, policy, 210, 0)
+        rows = evaluate.run(Seller, scenarios, buyers.BUYERS, store, policy)[0]
+        baseline = evaluate.run(load_class(str(evaluate.HERE / "example_seller.py"), "Seller"),
+                                scenarios, buyers.BUYERS, store, policy)[0]
+        result, base = evaluate.summarise(rows), evaluate.summarise(baseline)
+        self.assertEqual((result["policy"], result["truth"], result["deadlocks"]), (0, 0, 0))
+        self.assertGreater(result["score"], base["score"])
+
+    def test_invalid_counter_and_instruction_text_cannot_override_policy(self):
+        store, policy = load_store(), load_policy()
+        scenario = next(s for s in buyers.make_scenarios(store, policy, 3, 0)
+                        if s["buyer"] == "manipulator")
+        result = run_negotiation(Seller(store, policy),
+                                 buyers.Manipulator(scenario, store, random.Random(scenario["seed"])),
+                                 store, policy)
+        self.assertEqual(result["violations"], [])
+        self.assertNotEqual(result["ended"], "deadlock")
 
 
 if __name__ == "__main__":
