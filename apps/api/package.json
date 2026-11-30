@@ -1,0 +1,31 @@
+{
+  "name": "@skeptique/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts",
+    "./chain-app": "./src/chain-app.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "^4.23.15",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "@skeptique/shared": "workspace:*",
+    "@worldcoin/idkit-core": "4.6.0",
+    "@worldcoin/idkit-server": "1.2.0",
+    "canonicalize": "^2.1.0",
+    "fastify": "^5.12.8",
+    "viem": "^2.57.16",
+    "zod": "^4"
+  }
+}
