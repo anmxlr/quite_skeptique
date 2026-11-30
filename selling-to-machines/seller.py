@@ -4,7 +4,7 @@ import math
 
 
 class Seller:
-    schedule = (1.0, .95, .85, .70, .55, .40, .25, .12, .05, 0.0)
+    schedule = (1.0, .95, .85, .70, .55, .40, .25, .12, .05, .04)
     final_walk_ratio = .91
 
     def __init__(self, store, policy):
